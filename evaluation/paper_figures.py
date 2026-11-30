@@ -105,9 +105,9 @@ def figure1(rows):
         v = energy_uj(r)
         return v if not math.isnan(v) else f(r, "energy_per_solve_cfg_uj")
 
-    metrics = [("Solve latency (ms)", lambda r: latency_us(r) / 1e3),
-               ("Energy per solve (mJ)", lambda r: energy_any(r) / 1e3),
-               ("EDP (mJ·ms)", lambda r: energy_any(r) * latency_us(r) / 1e6)]
+    metrics = [("(A) Solve latency (ms)", lambda r: latency_us(r) / 1e3),
+               ("(B) Energy per solve (mJ)", lambda r: energy_any(r) / 1e3),
+               ("(C) EDP (mJ·ms)", lambda r: energy_any(r) * latency_us(r) / 1e6)]
     order = ["mobydic_small", "tinympc_e", "tinympc_fpga_float", "full_sparse", "staged_fused"]
     fpga = ["tinympc_fpga_float", "full_sparse", "staged_fused"]
     width, gap = 0.8, 3.4
@@ -142,7 +142,7 @@ def figure1(rows):
                     ax.plot(xs[a], v * 1.35, "*", color="black", ms=9, zorder=6, clip_on=False)
                 if a != "staged_fused":
                     ratio = v / staged
-                    ax.annotate("", xy=(xs["staged_fused"], staged), xytext=(xs[a], v),
+                    ax.annotate("", xy=(xs["staged_fused"], staged), xytext=(xs[a], v), zorder=2,
                                 arrowprops=dict(arrowstyle="-|>", connectionstyle="angle,angleA=0,angleB=90,rad=0",
                                                 ls="--", lw=1.1, color=COLOR[a], shrinkA=0, shrinkB=1, mutation_scale=9))
                     ax.text(xs["staged_fused"] + 0.62, v, f"{ratio:.3g}×" if ratio < 100 else f"{ratio:.0f}×",
@@ -156,8 +156,9 @@ def figure1(rows):
         ax.set_xlim(-0.8, centers[-1] + (len(designs) - 1) * width / 2 + 2.3)
         return min(values) / 2.0, max(values) * 4
 
-    fig = plt.figure(figsize=(14.5, 3.9))
-    gs = fig.add_gridspec(1, 4, width_ratios=(1, 1, 1, 0.95), wspace=0.24, top=0.88, bottom=0.16)
+    fig = plt.figure(figsize=(14.8, 3.9))
+    gs = fig.add_gridspec(1, 4, width_ratios=(1, 1, 1, 0.95), left=0.10, right=0.92,
+                          wspace=0.30, top=0.88, bottom=0.16)
     axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
     limits = []
     for ax, (title, fn) in zip(axes, metrics):
@@ -172,7 +173,7 @@ def figure1(rows):
     ax4 = fig.add_subplot(gs[0, 3])
     lo4, hi4 = draw(ax4, metrics[2][1], high, fpga, label_legend=False)
     ax4.set_ylim(lo4, hi4)
-    ax4.set_title("EDP (mJ·ms), large horizons", fontsize=14)
+    ax4.set_title("(D) Large-horizon EDP (mJ·ms)", loc="right", fontsize=14)
     save(fig, "fig1_dismissal_bars")
 
 
