@@ -1,0 +1,88 @@
+1
+00:00:00,100 --> 00:00:05,700
+AccelMPC brings constrained model predictive control onboard a tiny drone.
+
+2
+00:00:06,100 --> 00:00:12,675
+The controller predicts future motion and chooses motor commands while accounting for state and input constraints.
+
+3
+00:00:12,675 --> 00:00:16,850
+A lightweight FPGA accelerates that optimization.
+
+4
+00:00:16,850 --> 00:00:23,425
+External motion capture supplies position measurements; control computation is executed onboard.
+
+5
+00:00:24,000 --> 00:00:29,300
+This custom six gram board carries the onboard FPGA accelerator.
+
+6
+00:00:30,000 --> 00:00:36,950
+At horizon forty and ten iterations, the improved staged mapping offers the lowest latency and energy.
+
+7
+00:00:36,950 --> 00:00:44,987
+Full sparse trades higher latency and energy for lower logic usage, making it an option for more resource-constrained deployments.
+
+8
+00:00:45,400 --> 00:00:48,850
+Here, the drone follows a figure-eight reference.
+
+9
+00:00:48,850 --> 00:00:52,525
+The plot compares the recorded path with the reference.
+
+10
+00:00:52,900 --> 00:00:58,962
+Next, we deliberately ask the drone to follow a star that extends outside the permitted region.
+
+11
+00:00:58,962 --> 00:01:02,500
+The square area shows the position constraints.
+
+12
+00:01:02,500 --> 00:01:09,600
+The controller must balance tracking the reference with respecting these limits, while solving onboard at one kilohertz.
+
+13
+00:01:09,600 --> 00:01:13,450
+Watch how the measured trajectory changes near the boundary.
+
+14
+00:01:13,450 --> 00:01:17,475
+We report tracking error only where the reference is feasible.
+
+15
+00:01:17,475 --> 00:01:20,412
+The plot summarizes the trajectory.
+
+16
+00:01:21,400 --> 00:01:25,550
+Finally, the position limits change as obstacles move.
+
+17
+00:01:25,550 --> 00:01:33,000
+Motion capture tracks the obstacles at one hundred and twenty hertz, and their positions update the controller's allowed interval.
+
+18
+00:01:33,000 --> 00:01:37,100
+The onboard controller continues running at one kilohertz.
+
+19
+00:01:37,100 --> 00:01:40,525
+Watch the drone respond as the boxes move.
+
+20
+00:01:53,213 --> 00:01:59,300
+Together, these experiments demonstrate onboard tracking and responses to changing constraints.
+
+21
+00:01:59,300 --> 00:02:13,113
+Solver benchmarks at H40 and 10 iterations show staged computing 36.7x faster than Tiny MPC on the microcontroller, with 1181x lower EDP.
+
+22
+00:02:13,113 --> 00:02:15,088
+Thank you for watching.
+
