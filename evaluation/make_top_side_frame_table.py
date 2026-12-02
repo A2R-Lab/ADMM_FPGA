@@ -461,16 +461,19 @@ def apply_head_covers(panel: Image.Image, panel_name: str) -> Image.Image:
 
 
 def compose_from_panels(panel_dir: Path, gutter: int, row_gutter: int) -> Image.Image:
-    top_panels = [
-        apply_head_covers(load_panel(panel_dir / top_name), top_name)
-        for top_name, _side_name in PANEL_NAMES
-    ]
+    top_panels = []
+    for top_name, _ in PANEL_NAMES:
+        panel = apply_head_covers(load_panel(panel_dir / top_name), top_name)
+        # Trim the floor above and below the action in the overhead views.
+        y0 = round(panel.height * 0.12)
+        y1 = max(y0 + 1, round(panel.height * 0.78))
+        top_panels.append(panel.crop((0, y0, panel.width, y1)))
     side_panels = [load_panel(panel_dir / side_name) for _top_name, side_name in PANEL_NAMES]
 
-    row_height = max(max(top.height, side.height) for top, side in zip(top_panels, side_panels))
+    side_y = max(top.height for top in top_panels) + row_gutter
     column_widths = [max(top.width, side.width) for top, side in zip(top_panels, side_panels)]
     width = sum(column_widths) + gutter * (len(column_widths) - 1)
-    height = row_height * 2 + row_gutter
+    height = side_y + max(side.height for side in side_panels)
     figure = Image.new("RGB", (width, height), "white")
 
     x = 0
@@ -478,7 +481,7 @@ def compose_from_panels(panel_dir: Path, gutter: int, row_gutter: int) -> Image.
         top_x = x + (column_width - top_panel.width) // 2
         side_x = x + (column_width - side_panel.width) // 2
         figure.paste(top_panel, (top_x, 0))
-        figure.paste(side_panel, (side_x, row_height + row_gutter))
+        figure.paste(side_panel, (side_x, side_y))
         x += column_width + gutter
 
     return figure

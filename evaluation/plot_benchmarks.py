@@ -1031,7 +1031,7 @@ def plot_figure8_trajectory(
         fpga["data"]["y"],
         color=COLORS["staged_a"],
         linewidth=2.2,
-        label="FPGA",
+        label="AccelMPC",
         zorder=3,
     )
     ax.plot(
