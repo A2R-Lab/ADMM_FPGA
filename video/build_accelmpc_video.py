@@ -419,17 +419,20 @@ def closing(path):
                                 (box[2]-box[0],box[3]-box[1]), Image.Resampling.LANCZOS)
         im.paste(photo,(box[0]+(box[2]-box[0]-photo.width)//2,box[1]+(box[3]-box[1]-photo.height)//2))
     d = ImageDraw.Draw(im)
-    text(d,(100,170),'AccelMPC',82,WHITE,True)
-    text(d,(105,290),'Thank you for watching',40,AMBER)
+    text(d,(100,126),'AccelMPC',82,WHITE,True)
+    text(d,(105,246),'Thank you for watching',40,AMBER)
     r = benchmark_evidence()['ratios']['tinympc_e']
-    lines(d,105,440,[
+    lines(d,105,313,[
         'Improved staged vs TinyMPC MCU', '',
         f"{r['speedup']:.1f}× faster solves",
         f"{r['edp_reduction']:.0f}× lower energy-delay product",
     ],32,step=54)
-    lines(d,105,720,['H40 · 10 iterations · Solve only',
+    lines(d,105,577,['H40 · 10 iterations · Solve only',
                     'Measured FPGA rails + auxiliary/I/O estimates',
                     'MCU energy: nominal active power'],25,MUTED,step=40)
+    im.paste(Image.open(ROOT/'project_qr.png').convert('RGB'), (81, 716))
+    link_font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf', 23)
+    d.text((105, 947), 'a2r-lab.org/AccelMPC/', font=link_font, fill=WHITE, anchor='lt')
     text(d,(930,135),'Constrained tracking',32,AMBER,True)
     text(d,(930,605),'Dynamic obstacle avoidance',32,AMBER,True)
     im.save(path)
